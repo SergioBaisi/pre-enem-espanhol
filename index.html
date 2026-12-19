@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2980B9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Pré-ENEM Espanhol" />
+  <link rel="icon" href="logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <title>Pré-ENEM Espanhol | Prof. Sergio Baisi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg-app: #F4F9FD;
+      --blue-card: #E3F2FD;
+      --blue-soft: #D6EAF8;
+      --blue-primary: #2980B9;
+      --blue-dark: #154360;
+    }
+    body {
+      background-color: var(--bg-app);
+      color: var(--blue-dark);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pb-safe {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+    .card-blue {
+      background-color: var(--blue-card);
+      border: 1px solid #CBE4F9;
+    }
+    .btn-primary {
+      background-color: var(--blue-primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: #21618C;
+    }
+    .active-nav-desktop {
+      background-color: var(--blue-soft);
+      color: var(--blue-dark);
+      font-weight: 700;
+    }
+    .active-nav-mobile {
+      color: var(--blue-primary);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Cabeçalho -->
+  <header class="bg-white border-b border-blue-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Logo clicável para troca rápida -->
+        <label class="cursor-pointer relative group" title="Clique para alterar a logo">
+          <img id="headerLogo" src="logo.png" onerror="this.src='https://via.placeholder.com/100/E3F2FD/154360?text=SB'" alt="Logo Prof. Sergio Baisi" class="w-11 h-11 rounded-full object-cover border-2 border-[#2980B9] bg-white shadow-sm" />
+          <input type="file" accept="image/*" class="hidden" onchange="window.handleLogoUpload(event)" />
+        </label>
+        <div>
+          <h1 class="text-lg font-bold text-[#154360] leading-tight">Pré-ENEM Espanhol</h1>
+          <p class="text-xs text-[#2980B9] font-medium">Prof. Sergio Baisi</p>
+        </div>
+      </div>
+
+      <!-- Navegação Desktop -->
+      <nav class="hidden md:flex items-center gap-2">
+        <button onclick="window.switchTab('inicio')" data-tab="inicio" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm transition">Início</button>
+        <button onclick="window.switchTab('aulas')" data-tab="aulas" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm transition">Aulas</button>
+        <button onclick="window.switchTab('questoes')" data-tab="questoes" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm transition">Questões</button>
+        <button onclick="window.switchTab('simulado')" data-tab="simulado" class="nav-btn-desktop px-4 py-2 rounded-xl text-sm transition">Simulado</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 pb-24 md:pb-8">
+
+    <!-- ABA: INÍCIO -->
+    <section id="tab-inicio" class="tab-section space-y-5">
+      <!-- Card de Boas-vindas -->
+      <div class="card-blue rounded-2xl p-5 flex items-center justify-between gap-4 shadow-sm">
+        <div class="space-y-2 flex-1">
+          <h2 class="text-xl md:text-2xl font-bold text-[#154360]">¡Hola, estudante!</h2>
+          <p class="text-sm text-[#1F618D]">Pronto para os estudos de hoje? Conteúdo gratuito e leve focado na sua aprovação no ENEM.</p>
+          <div class="pt-2">
+            <div class="flex justify-between text-xs font-semibold text-[#154360] mb-1">
+              <span id="progressText">0 de 7 aulas concluídas</span>
+              <span id="progressPercent">0% concluído</span>
+            </div>
+            <div class="w-full bg-white rounded-full h-2.5 overflow-hidden border border-blue-200">
+              <div id="progressBar" class="bg-[#2980B9] h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+        <img id="bannerLogo" src="logo.png" onerror="this.src='https://via.placeholder.com/120/E3F2FD/154360?text=SB'" alt="Logo Professor" class="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover border-2 border-white shadow-md bg-white flex-shrink-0" />
+      </div>
+
+      <!-- Acesso Rápido -->
+      <div>
+        <h3 class="text-base font-bold text-[#154360] mb-3">Acesso Rápido</h3>
+        <div class="grid grid-cols-3 gap-3">
+          <button onclick="window.switchTab('aulas')" class="card-blue hover:bg-[#D6EAF8] transition rounded-2xl p-4 flex flex-col items-center justify-center gap-2 text-center shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#2980B9] shadow-sm">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <span class="text-sm font-semibold text-[#154360]">Aulas</span>
+          </button>
+
+          <button onclick="window.switchTab('questoes')" class="card-blue hover:bg-[#D6EAF8] transition rounded-2xl p-4 flex flex-col items-center justify-center gap-2 text-center shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#2980B9] shadow-sm">
+              <i data-lucide="check-square" class="w-5 h-5"></i>
+            </div>
+            <span class="text-sm font-semibold text-[#154360]">Questões</span>
+          </button>
+
+          <button onclick="window.switchTab('simulado')" class="card-blue hover:bg-[#D6EAF8] transition rounded-2xl p-4 flex flex-col items-center justify-center gap-2 text-center shadow-sm border-2 border-[#2980B9]">
+            <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#2980B9] shadow-sm">
+              <i data-lucide="timer" class="w-5 h-5"></i>
+            </div>
+            <span class="text-sm font-semibold text-[#154360]">Simulado</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Estatísticas -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-white border border-blue-100 rounded-2xl p-4 shadow-sm">
+          <p class="text-xs text-[#2980B9] font-semibold">Questões respondidas</p>
+          <p id="statAnswered" class="text-2xl font-bold text-[#154360] mt-1">0</p>
+        </div>
+        <div class="bg-white border border-blue-100 rounded-2xl p-4 shadow-sm">
+          <p class="text-xs text-[#2980B9] font-semibold">Taxa de acerto</p>
+          <p id="statAccuracy" class="text-2xl font-bold text-[#154360] mt-1">0%</p>
+        </div>
+      </div>
+
+      <!-- Continue Estudando -->
+      <div class="card-blue rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#2980B9]">Continue Estudando</span>
+          <h4 class="text-base font-bold text-[#154360] mt-1">Aula 4: Substantivos & Adjetivos</h4>
+          <p class="text-xs text-[#1F618D] mt-0.5">Vocabulário essencial: dias da semana e meses do ano</p>
+        </div>
+        <button onclick="window.switchTab('aulas')" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm whitespace-nowrap">
+          Ir para Aulas →
+        </button>
+      </div>
+    </section>
+
+    <!-- ABA: AULAS -->
+    <section id="tab-aulas" class="tab-section hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-[#154360]">Trilha de Aulas</h2>
+          <p class="text-xs text-[#1F618D]">Material do Cursinho Pré-ENEM Campus IV - UFPB</p>
+        </div>
+      </div>
+      <div id="lessonsList" class="space-y-3"></div>
+    </section>
+
+    <!-- ABA: QUESTÕES -->
+    <section id="tab-questoes" class="tab-section hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-[#154360]">Banco de Questões</h2>
+          <p class="text-xs text-[#1F618D]">Questões reais de Língua Espanhola no padrão ENEM</p>
+        </div>
+        <select id="lessonFilter" onchange="window.renderQuestions()" class="bg-white border border-blue-200 text-[#154360] text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#2980B9]">
+          <option value="todas">Todas as aulas</option>
+          <option value="Aula 3">Aula 3 - Substantivos/Adjetivos</option>
+          <option value="Aula 4">Aula 4 - Substantivos/Adjetivos</option>
+          <option value="Aula 5">Aula 5 - Adjetivos/Numerais</option>
+          <option value="Aula 7">Aula 7 - Preposições/Conjunções</option>
+          <option value="Aula 9">Aula 9 - Verbos</option>
+          <option value="Aula 10">Aula 10 - Verbos/Discursos</option>
+          <option value="Aula 11">Aula 11 - Exercícios</option>
+        </select>
+      </div>
+      <div id="questionsList" class="space-y-4"></div>
+    </section>
+
+    <!-- ABA: SIMULADO -->
+    <section id="tab-simulado" class="tab-section hidden space-y-4">
+      <div class="card-blue rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-[#154360]">Simulado Rápido (5 Questões)</h2>
+          <p class="text-xs text-[#1F618D]">Teste seus conhecimentos com 5 questões sorteadas dos seus PDFs.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="simTimerBox" class="hidden bg-white px-3 py-1.5 rounded-xl border border-blue-200 text-sm font-mono font-bold text-[#154360]">
+            00:00
+          </div>
+          <button onclick="window.startSimulation()" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold shadow-sm">
+            Iniciar Novo Simulado
+          </button>
+        </div>
+      </div>
+
+      <div id="simulationContainer" class="space-y-4">
+        <div class="bg-white border border-blue-100 rounded-2xl p-8 text-center text-[#1F618D]">
+          <p class="font-semibold">Clique em "Iniciar Novo Simulado" para começar.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navegação Mobile Inferior -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-blue-100 flex justify-around items-center pt-2 pb-safe z-40 shadow-lg">
+    <button onclick="window.switchTab('inicio')" data-tab="inicio" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-xs text-gray-500">
+      <i data-lucide="home" class="w-5 h-5"></i>
+      <span>Início</span>
+    </button>
+    <button onclick="window.switchTab('aulas')" data-tab="aulas" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-xs text-gray-500">
+      <i data-lucide="book-open" class="w-5 h-5"></i>
+      <span>Aulas</span>
+    </button>
+    <button onclick="window.switchTab('questoes')" data-tab="questoes" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-xs text-gray-500">
+      <i data-lucide="check-square" class="w-5 h-5"></i>
+      <span>Questões</span>
+    </button>
+    <button onclick="window.switchTab('simulado')" data-tab="simulado" class="nav-btn-mobile flex flex-col items-center gap-1 px-3 py-1 text-xs text-gray-500">
+      <i data-lucide="timer" class="w-5 h-5"></i>
+      <span>Simulado</span>
+    </button>
+  </nav>
+
+  <script>
+    const lessonsData = [
+      {
+        id: "Aula 3",
+        title: "Aula 3: Substantivos e Adjetivos",
+        summary: "Interpretação de textos jornalísticos, charges críticas e contexto social (água potável, arte rupestre e crise econômica).",
+        vocab: ["Agua potable (água potável)", "Saneamiento (saneamento)", "Pintura rupestre", "Sueldo (salário)", "Jubilados (aposentados)"]
+      },
+      {
+        id: "Aula 4",
+        title: "Aula 4: Continuação de Substantivos e Adjetivos",
+        summary: "Vocabulário de tempo: dias da semana e meses do ano + interpretação de textos ENEM PPL sobre direitos humanos e línguas indígenas.",
+        vocab: ["Lunes a Domingo (segunda a domingo)", "Enero, Febrero, Marzo... Diciembre", "Derecho a circular (direito de ir e vir)", "Lenguas originarias (línguas nativas)"]
+      },
+      {
+        id: "Aula 5",
+        title: "Aula 5: Continuação de Adjetivos e Numerais",
+        summary: "As cores em espanhol (Los colores) e leitura crítica de campanhas sociais, música latino-americana e expressões idiomáticas.",
+        vocab: ["Rojo (vermelho)", "Amarillo (amarelo)", "Azul, Verde, Morado (roxo), Naranja, Rosa", "A pulso (por mérito próprio)"]
+      },
+      {
+        id: "Aula 7",
+        title: "Aula 7: Preposições e Conjunções",
+        summary: "Uso metafórico das preposições (junto, sobre, bajo) em poemas, expressões coloquiais (puro floro), acessibilidade e legenda em filmes.",
+        vocab: ["Junto al (junto ao)", "Sobre / Bajo (sobre / sob)", "Puro floro (conversa fiada)", "Subtítulos (legendas)"]
+      },
+      {
+        id: "Aula 9",
+        title: "Aula 9: Verbos",
+        summary: "Interpretação de charges, anúncios ambientais, textos sobre rádios comunitárias, manifestações estudantis e redes sociais.",
+        vocab: ["Huellas (pegadas)", "Enganchado (viciado/preso a algo)", "Bronca (discussão)", "Marcha (manifestação)"]
+      },
+      {
+        id: "Aula 10",
+        title: "Aula 10: Continuação de Verbos e Discursos",
+        summary: "Ironia em tirinhas (Maitena), memória cultural (sefarditas), difusão do espanhol na África lusófona e artigos de opinião.",
+        vocab: ["Sacarina (adoçante)", "La cuenta (a conta)", "Llaves (chaves)", "Aporte / Investigación (pesquisa)"]
+      },
+      {
+        id: "Aula 11",
+        title: "Aula 11: Exercícios de Revisão",
+        summary: "Prática intensiva com textos sobre dança típica (cueca chilena), urna eletrônica no Brasil, tirinhas (Gaturro), touradas e turismo cultural.",
+        vocab: ["Teclado numérico / Urna electrónica", "Rojo (vermelho) x Rouge (batom)", "Puerta grande (saída triunfal)", "Riqueza gastronómica"]
+      }
+    ];
+
+    const questionsData = [
+      {
+        id: 1,
+        lesson: "Aula 7",
+        text: "Poema 'Caña' (Nicolás Guillén): \"El negro junto al cañaveral. El yanqui sobre el cañaveral. La tierra bajo el cañaveral. ¡Sangre que se nos va!\"",
+        prompt: "As preposições 'junto', 'sobre' e 'bajo' são usadas para indicar metaforicamente:",
+        options: [
+          "a) desordens na organização da lavoura de cana-de-açúcar.",
+          "b) relações diplomáticas entre os países produtores.",
+          "c) localidades da América Latina nas quais a cana é cultivada.",
+          "d) relações sociais dos indivíduos que vivem do plantio da cana-de-açúcar.",
+          "e) funções particulares de cada profissional na lavoura."
+        ],
+        correct: 3,
+        explanation: "As preposições posicionam socialmente quem trabalha (negro 'junto'), quem explora (yanqui 'sobre') e a base explorada (tierra 'bajo')."
+      },
+      {
+        id: 2,
+        lesson: "Aula 7",
+        text: "\"Hoy es el día de la amistad y del amor. Pero, parece que este día es puro floro, porque en nuestro país aún existen muchos casos de maltrato entre las parejas, sobre todo hacia las mujeres...\"",
+        prompt: "Pela expressão 'puro floro', infere-se que o autor considera a comemoração como uma oportunidade para:",
+        options: [
+          "a) proteger as populações mais vulneráveis.",
+          "b) evidenciar as eficazes ações do governo.",
+          "c) camuflar a violência de gênero existente no país.",
+          "d) atenuar os maus-tratos cometidos por alguns homens.",
+          "e) enaltecer o sucesso das campanhas de conscientização feminina."
+        ],
+        correct: 2,
+        explanation: "'Puro floro' significa 'pura conversa fiada / falsidade', criticando a hipocrisia de celebrar o amor enquanto a violência persiste."
+      },
+      {
+        id: 3,
+        lesson: "Aula 4",
+        text: "Texto 'Dejad a la gente correr' (ENEM PPL 2016): \"La Primera Maratón de Cisjordania... lucía como lema una breve cita de la Declaración Universal de los Derechos Humanos: 'Toda persona tiene derecho a circular libremente'.\"",
+        prompt: "Os envolvidos nessa maratona propuseram um lema e confeccionaram faixas nas quais reivindicavam a:",
+        options: [
+          "a) garantia de segurança em provas de atletismo e no cotidiano.",
+          "b) melhoria das vias de acesso e das instalações esportivas.",
+          "c) presença dos palestinos em competições internacionais.",
+          "d) punição dos culpados por atos de terrorismo.",
+          "e) liberdade de ir e vir e de praticar esportes."
+        ],
+        correct: 4,
+        explanation: "O lema 'Toda persona tiene derecho a circular libremente' e 'Toda la gente tiene el derecho a correr' reforçam a liberdade de locomoção e prática esportiva."
+      },
+      {
+        id: 4,
+        lesson: "Aula 4",
+        text: "Texto 'Medio millón de personas en Lima habla una lengua indígena' (ENEM PPL 2016): \"todavía hace falta más difusión sobre la importancia de respetarlas y preservarlas... se calcula que al menos 37 lenguas nativas se han extinguido y que 27 están en peligro de desaparecer.\"",
+        prompt: "No texto, o desafio apontado em relação à diversidade linguística é:",
+        options: [
+          "a) delinear o quantitativo de línguas nativas remanescentes.",
+          "b) despertar para a necessidade de proteger as línguas indígenas.",
+          "c) incentivar a comemoração da sobrevivência das línguas nativas.",
+          "d) fazer o levantamento estatístico dos falantes.",
+          "e) manter a sociedade atualizada sobre a realidade linguística peruana."
+        ],
+        correct: 1,
+        explanation: "O texto alerta que muitas línguas estão ameaçadas e destaca a necessidade de conscientização para respeitá-las e preservá-las."
+      },
+      {
+        id: 5,
+        lesson: "Aula 5",
+        text: "Canção 'Canción con todos' (Mercedes Sosa): \"Todas las voces, todas / Todas las manos, todas / Toda la sangre puede / Ser canción en el viento. ¡Canta conmigo, canta / Hermano americano!\"",
+        prompt: "Com relação à América Latina, seus versos expressam:",
+        options: [
+          "a) desejo de integração entre os povos.",
+          "b) entusiasmo por caminhar pela região.",
+          "c) valorização dos recursos naturais.",
+          "d) esforço para libertar os oprimidos.",
+          "e) vontade de cantar os tipos humanos."
+        ],
+        correct: 0,
+        explanation: "A letra convoca os 'hermanos americanos' à união de vozes, mãos e culturas em prol da integração latino-americana."
+      },
+      {
+        id: 6,
+        lesson: "Aula 5",
+        text: "Texto sobre o escritor Carlos Fuentes: \"Carlos Fuentes, fallecido ayer a los 83 años en Ciudad de México, se labró a pulso su puesto en él.\"",
+        prompt: "No texto, a expressão 'a pulso' indica que Carlos Fuentes:",
+        options: [
+          "a) trabalhou em suas obras as questões relativas ao contexto social de seu país.",
+          "b) escreveu suas principais obras com base no princípio da liberdade de criação.",
+          "c) integrou o quadro dos escritores latino-americanos mais destacados do século XX.",
+          "d) alcançou o devido reconhecimento literário dentro e fora de seu país por mérito próprio.",
+          "e) tratou em suas obras dos principais assuntos da cultura mexicana."
+        ],
+        correct: 3,
+        explanation: "'Labrarse a pulso' equivale a 'conquistar com o próprio esforço/mérito'."
+      },
+      {
+        id: 7,
+        lesson: "Aula 10",
+        text: "Tira de Maitena: \"Al traer el café, te ofrecen sacarina a ti (...el que está a régimen es él...). Cuando llega la cuenta, se la dan a él (...¡señorita!)\"",
+        prompt: "O texto é irônico por meio:",
+        options: [
+          "a) da demonstração da inexistência de padrões de comportamento feminino.",
+          "b) da divulgação de estereótipos com vistas a consolidar padrões aceitáveis.",
+          "c) do rechaço da importância assumida pelo homem nos relacionamentos.",
+          "d) da denúncia do desconforto feminino ao deparar-se com situações do cotidiano consideradas marcadamente machistas.",
+          "e) da contraposição de um estereótipo em relação às mudanças vividas."
+        ],
+        correct: 3,
+        explanation: "A tirinha satiriza pressupostos machistas cotidianos (presumir que a mulher faz dieta e que o homem paga a conta)."
+      },
+      {
+        id: 8,
+        lesson: "Aula 10",
+        text: "Texto 'Sefarditas o la melancolía de ser judío español': \"después de quinientos años de exilio siguen llamándose 'sefarditas' (españoles) y mantienen celosamente el idioma 'sefardita' y costumbres de sus orígenes.\"",
+        prompt: "O autor do texto, ao vincular a melancolia à identidade dos sefarditas, destaca a:",
+        options: [
+          "a) conservação de um modo de vida próprio da nação da qual eles foram desmembrados.",
+          "b) fidelidade à língua hebraica que era falada pelos seus antepassados.",
+          "c) lealdade por eles demonstrada às autoridades que os baniram.",
+          "d) manutenção feita pelos judeus das casas que possuíam na Espanha.",
+          "e) observação das tradições impostas aos judeus nas cidades orientais."
+        ],
+        correct: 0,
+        explanation: "Os sefarditas preservam o idioma e os costumes espanhóis séculos após a expulsão."
+      },
+      {
+        id: 9,
+        lesson: "Aula 9",
+        text: "Charge de Maitena: \"Lo que más te cansa de la vida no es cuánto cuestan las cosas, sino que todo tenga precio.\"",
+        prompt: "A charge faz uma crítica:",
+        options: [
+          "a) a uma sociedade em que tudo tem um preço.",
+          "b) ao individualismo da sociedade contemporânea.",
+          "c) ao preço elevado dos produtos comercializados.",
+          "d) à desvalorização que as pessoas sofrem no mundo atual.",
+          "e) ao valor exagerado que se dá às coisas nos dias de hoje."
+        ],
+        correct: 0,
+        explanation: "A crítica está na mercantilização de tudo ('que todo tenga precio'), e não apenas no valor caro."
+      },
+      {
+        id: 10,
+        lesson: "Aula 9",
+        text: "Texto '¿Por qué dejé Facebook?': \"En mi caso hubo un motivo concreto, una bronca con un familiar muy cercano. Después del enfado, fui a excluirlo... me sentí ridículo al reparar en lo enganchado que yo estaba a esa red y pensé que mejor me eliminaba a mí mismo.\"",
+        prompt: "Com relação a Alberto, o abandono do Facebook ocorreu porque:",
+        options: [
+          "a) soube que investia vinte minutos diariamente na rede social.",
+          "b) percebeu que a sua rotina começara a perder interesse.",
+          "c) notou a dependência que tinha desenvolvido a essa rede.",
+          "d) compreendeu que ele expunha a intimidade da sua família.",
+          "e) descobriu a falta de utilidade da internet para conseguir emprego."
+        ],
+        correct: 2,
+        explanation: "A expressão 'lo enganchado que yo estaba' indica que ele percebeu o quanto estava dependente/viciado na rede."
+      },
+      {
+        id: 11,
+        lesson: "Aula 3",
+        text: "Charge sobre a crise econômica espanhola: 'Funcionarios: reducción de sueldo / Jubilados: bajada de pensiones / Familias: supresión de ayudas / Fondo de rescate para los bancos: ¿Pero tiene esto sentido?'",
+        prompt: "A charge apresenta uma interpretação dos efeitos da crise espanhola e questiona o(a):",
+        options: [
+          "a) decisão política de salvar a moeda única europeia.",
+          "b) congelamento dos salários dos funcionários.",
+          "c) apatia da população em relação à política.",
+          "d) confiança dos cidadãos no sistema bancário.",
+          "e) plano do governo para salvar instituições financeiras."
+        ],
+        correct: 4,
+        explanation: "A charge contrapõe os cortes para a população ao resgate financeiro destinado aos bancos."
+      },
+      {
+        id: 12,
+        lesson: "Aula 11",
+        text: "Tira do Gaturro: \"Todos los días le mando una carta de amor y ella me la devuelve con marcas de rouge.\" / Ágatha: \"No, Gaturro... ¡son los errores de ortografía corregidos en rojo!\"",
+        prompt: "Na tira, o cartunista atinge o clímax do humor quando:",
+        options: [
+          "a) apresenta, já no primeiro quadro, a contradição de humores.",
+          "b) sugere, com os pontos de exclamação, a entonação incrédula de Gaturro.",
+          "c) compõe um cenário irreal em que uma professora não percebe a intenção.",
+          "d) aponta que Ágatha desconstrói a ideia inicial de Gaturro a respeito das reais intenções da professora.",
+          "e) congela a imagem de Ágatha, indicando seu desinteresse."
+        ],
+        correct: 3,
+        explanation: "O humor nasce da quebra de expectativa: as marcas não eram de batom ('rouge'), mas correções de ortografia em vermelho ('rojo')."
+      }
+    ];
+
+    let state = JSON.parse(localStorage.getItem("preEnemState")) || {
+      completedLessons: [],
+      answeredQuestions: {},
+      logoData: null
+    };
+
+    let simInterval = null;
+    let simSeconds = 0;
+
+    function saveState() {
+      localStorage.setItem("preEnemState", JSON.stringify(state));
+      updateDashboard();
+    }
+
+    function applySavedLogo() {
+      if (state.logoData) {
+        const h = document.getElementById("headerLogo");
+        const b = document.getElementById("bannerLogo");
+        if (h) h.src = state.logoData;
+        if (b) b.src = state.logoData;
+      }
+    }
+
+    window.handleLogoUpload = function (event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.logoData = e.target.result;
+        applySavedLogo();
+        saveState();
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.switchTab = function (tabName) {
+      document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+      const active = document.getElementById("tab-" + tabName);
+      if (active) active.classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn-desktop").forEach(btn => {
+        btn.classList.remove("active-nav-desktop");
+        if (btn.dataset.tab === tabName) btn.classList.add("active-nav-desktop");
+      });
+
+      document.querySelectorAll(".nav-btn-mobile").forEach(btn => {
+        btn.classList.remove("active-nav-mobile");
+        if (btn.dataset.tab === tabName) btn.classList.add("active-nav-mobile");
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+      }
+    };
+
+    function updateDashboard() {
+      const totalLessons = lessonsData.length;
+      const completed = state.completedLessons.length;
+      const pct = Math.round((completed / totalLessons) * 100);
+
+      document.getElementById("progressText").textContent = `${completed} de ${totalLessons} aulas concluídas`;
+      document.getElementById("progressPercent").textContent = `${pct}% concluído`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const answeredKeys = Object.keys(state.answeredQuestions);
+      const answeredCount = answeredKeys.length;
+      const correctCount = answeredKeys.filter(k => state.answeredQuestions[k].isCorrect).length;
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      document.getElementById("statAnswered").textContent = answeredCount;
+      document.getElementById("statAccuracy").textContent = `${accuracy}%`;
+    }
+
+    window.toggleLesson = function (lessonId) {
+      if (state.completedLessons.includes(lessonId)) {
+        state.completedLessons = state.completedLessons.filter(id => id !== lessonId);
+      } else {
+        state.completedLessons.push(lessonId);
+      }
+      saveState();
+      renderLessons();
+    };
+
+    function renderLessons() {
+      const container = document.getElementById("lessonsList");
+      container.innerHTML = lessonsData.map(lesson => {
+        const done = state.completedLessons.includes(lesson.id);
+        return `
+          <div class="bg-white border ${done ? 'border-green-300' : 'border-blue-100'} rounded-2xl p-4 shadow-sm space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-xs font-bold text-[#2980B9]">${lesson.id}</span>
+                <h3 class="text-base font-bold text-[#154360]">${lesson.title}</h3>
+              </div>
+              <button onclick="window.toggleLesson('${lesson.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${done ? 'bg-green-100 text-green-700' : 'bg-[#E3F2FD] text-[#154360] hover:bg-[#D6EAF8]'}">
+                ${done ? 'Concluída ✓' : 'Marcar concluída'}
+              </button>
+            </div>
+            <p class="text-sm text-[#1F618D]">${lesson.summary}</p>
+            <div class="pt-1 flex flex-wrap gap-1.5">
+              ${lesson.vocab.map(v => `<span class="text-xs bg-[#F4F9FD] border border-blue-100 text-[#154360] px-2.5 py-1 rounded-lg">${v}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.answerQuestion = function (qId, optIndex) {
+      const q = questionsData.find(item => item.id === qId);
+      const isCorrect = optIndex === q.correct;
+      state.answeredQuestions[qId] = { selected: optIndex, isCorrect };
+      saveState();
+      window.renderQuestions();
+    };
+
+    window.renderQuestions = function () {
+      const filter = document.getElementById("lessonFilter").value;
+      const list = filter === "todas" ? questionsData : questionsData.filter(q => q.lesson === filter);
+      const container = document.getElementById("questionsList");
+
+      container.innerHTML = list.map(q => {
+        const ans = state.answeredQuestions[q.id];
+        return `
+          <div class="bg-white border border-blue-100 rounded-2xl p-5 shadow-sm space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold bg-[#E3F2FD] text-[#154360] px-2.5 py-1 rounded-lg">${q.lesson}</span>
+              <span class="text-xs text-gray-400">Questão #${q.id}</span>
+            </div>
+            <p class="text-sm italic bg-[#F4F9FD] p-3 rounded-xl border border-blue-50 text-[#1F618D]">${q.text}</p>
+            <p class="text-sm font-bold text-[#154360]">${q.prompt}</p>
+            <div class="space-y-2">
+              ${q.options.map((opt, idx) => {
+                let classes = "w-full text-left text-sm p-3 rounded-xl border transition ";
+                if (ans) {
+                  if (idx === q.correct) classes += "bg-green-50 border-green-400 text-green-800 font-semibold";
+                  else if (idx === ans.selected && !ans.isCorrect) classes += "bg-red-50 border-red-300 text-red-700";
+                  else classes += "bg-gray-50 border-gray-100 text-gray-500";
+                } else {
+                  classes += "bg-white border-blue-100 hover:bg-[#E3F2FD] text-[#154360]";
+                }
+                return `<button onclick="window.answerQuestion(${q.id}, ${idx})" class="${classes}">${opt}</button>`;
+              }).join("")}
+            </div>
+            ${ans ? `
+              <div class="p-3 rounded-xl text-xs ${ans.isCorrect ? 'bg-green-50 text-green-800 border border-green-200' : 'bg-blue-50 text-[#154360] border border-blue-200'}">
+                <strong>${ans.isCorrect ? 'Acertou!' : 'Gabarito comentado:'}</strong> ${q.explanation}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join("");
+    };
+
+    window.startSimulation = function () {
+      if (simInterval) clearInterval(simInterval);
+      simSeconds = 0;
+      const timerBox = document.getElementById("simTimerBox");
+      timerBox.classList.remove("hidden");
+      timerBox.textContent = "00:00";
+
+      simInterval = setInterval(() => {
+        simSeconds++;
+        const mins = String(Math.floor(simSeconds / 60)).padStart(2, "0");
+        const secs = String(simSeconds % 60).padStart(2, "0");
+        timerBox.textContent = `${mins}:${secs}`;
+      }, 1000);
+
+      const shuffled = [...questionsData].sort(() => Math.random() - 0.5).slice(0, 5);
+      const container = document.getElementById("simulationContainer");
+
+      container.innerHTML = shuffled.map((q, i) => `
+        <div class="bg-white border border-blue-100 rounded-2xl p-5 shadow-sm space-y-3">
+          <p class="text-xs font-bold text-[#2980B9]">Questão ${i + 1} de 5 (${q.lesson})</p>
+          <p class="text-sm italic bg-[#F4F9FD] p-3 rounded-xl border border-blue-50 text-[#1F618D]">${q.text}</p>
+          <p class="text-sm font-bold text-[#154360]">${q.prompt}</p>
+          <div class="space-y-2">
+            ${q.options.map((opt, idx) => `
+              <label class="flex items-start gap-2.5 p-3 rounded-xl border border-blue-100 hover:bg-[#E3F2FD] cursor-pointer text-sm">
+                <input type="radio" name="sim-q-${i}" value="${idx}" data-correct="${q.correct}" class="mt-1 accent-[#2980B9]" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("") + `
+        <button onclick="window.finishSimulation()" class="w-full btn-primary py-3.5 rounded-2xl font-bold shadow-md">
+          Finalizar Simulado e Ver Resultado
+        </button>
+        <div id="simResult"></div>
+      `;
+    };
+
+    window.finishSimulation = function () {
+      if (simInterval) clearInterval(simInterval);
+      let score = 0;
+      for (let i = 0; i < 5; i++) {
+        const selected = document.querySelector(`input[name="sim-q-${i}"]:checked`);
+        if (selected && Number(selected.value) === Number(selected.dataset.correct)) {
+          score++;
+        }
+      }
+      const mins = String(Math.floor(simSeconds / 60)).padStart(2, "0");
+      const secs = String(simSeconds % 60).padStart(2, "0");
+
+      document.getElementById("simResult").innerHTML = `
+        <div class="card-blue rounded-2xl p-5 text-center space-y-2 mt-3 border-2 border-[#2980B9]">
+          <h3 class="text-xl font-bold text-[#154360]">Você acertou ${score} de 5 questões!</h3>
+          <p class="text-sm text-[#1F618D]">Tempo total: <strong>${mins}:${secs}</strong></p>
+        </div>
+      `;
+    };
+
+    // Inicialização
+    applySavedLogo();
+    renderLessons();
+    window.renderQuestions();
+    updateDashboard();
+    window.switchTab("inicio");
+  </script>
+</body>
+</html>
